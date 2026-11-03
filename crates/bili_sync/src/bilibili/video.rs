@@ -1132,7 +1132,6 @@ impl<'a> Video<'a> {
             ("fnval", "4048"),                               // 恢复原始fnval值
             ("fourk", "1"),                                  // 启用4K支持
             ("voice_balance", "1"),                          // 音频平衡
-            ("gaia_source", "pre-load"),                     // Gaia预加载
             ("isGaiaAvoided", "true"),                       // Gaia避免策略
             ("web_location", "1315873"),                     // 网页位置标识
             ("dm_img_str", dm_img_str.as_str()),             // WebGL信息
@@ -1525,7 +1524,6 @@ impl<'a> Video<'a> {
             ("fnval", "4048"),                               // 恢复原始fnval值
             ("fourk", "1"),                                  // 启用4K支持
             ("voice_balance", "1"),                          // 音频平衡
-            ("gaia_source", "pre-load"),                     // Gaia预加载
             ("isGaiaAvoided", "true"),                       // Gaia避免策略
             ("web_location", "1315873"),                     // 网页位置标识
             ("dm_img_str", dm_img_str.as_str()),             // WebGL信息
@@ -1706,7 +1704,6 @@ impl<'a> Video<'a> {
             ("fnval", "4048"),
             ("fourk", "1"),
             ("voice_balance", "1"),
-            ("gaia_source", "pre-load"),
             ("isGaiaAvoided", "true"),
             ("web_location", "1315873"),
             ("dm_img_str", dm_img_str.as_str()),

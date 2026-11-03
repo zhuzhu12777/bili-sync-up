@@ -853,9 +853,10 @@ impl Config {
         let credential = self.credential.load();
         match credential.as_deref() {
             Some(credential) => {
+                // buvid3 允许留空（留空时请求不携带该 cookie，可显著降低 playurl 风控概率），
+                // 因此不再把 buvid3 纳入「凭据完整性」判定。
                 if credential.sessdata.is_empty()
                     || credential.bili_jct.is_empty()
-                    || credential.buvid3.is_empty()
                     || credential.dedeuserid.is_empty()
                     || credential.ac_time_value.is_empty()
                 {

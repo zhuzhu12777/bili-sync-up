@@ -87,7 +87,8 @@
 	// 保存 B站凭证
 	async function saveCredential() {
 		// 验证必填字段
-		if (!sessdata.trim() || !bili_jct.trim() || !buvid3.trim() || !dedeuserid.trim()) {
+		// buvid3 允许留空：留空时取流请求不携带该 cookie，可显著降低 playurl 风控概率
+		if (!sessdata.trim() || !bili_jct.trim() || !dedeuserid.trim()) {
 			credentialError = '请填写所有必需的凭证信息';
 			return;
 		}
@@ -270,11 +271,11 @@
 							</div>
 
 							<div>
-								<Label for="buvid3" class="text-foreground text-sm font-medium">buvid3 *</Label>
+								<Label for="buvid3" class="text-foreground text-sm font-medium">buvid3</Label>
 								<Input
 									id="buvid3"
 									type="text"
-									placeholder="请输入buvid3"
+									placeholder="可留空（留空可显著降低取流风控概率）"
 									bind:value={buvid3}
 									class="mt-1 w-full"
 									disabled={isSavingCredential}

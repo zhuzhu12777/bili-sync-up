@@ -17231,10 +17231,8 @@ pub async fn check_initial_setup() -> Result<ApiResponse<InitialSetupCheckRespon
         let credential = config.credential.load();
         let has_credential = match credential.as_deref() {
             Some(cred) => {
-                !cred.sessdata.is_empty()
-                    && !cred.bili_jct.is_empty()
-                    && !cred.buvid3.is_empty()
-                    && !cred.dedeuserid.is_empty()
+                // buvid3 允许留空：空值时请求不会携带该 cookie，可显著降低 playurl 风控概率。
+                !cred.sessdata.is_empty() && !cred.bili_jct.is_empty() && !cred.dedeuserid.is_empty()
             }
             None => false,
         };
@@ -17341,10 +17339,9 @@ pub async fn update_credential(
     // 验证必填字段
     if params.sessdata.trim().is_empty()
         || params.bili_jct.trim().is_empty()
-        || params.buvid3.trim().is_empty()
         || params.dedeuserid.trim().is_empty()
     {
-        return Err(ApiError::from(anyhow!("请填写所有必需的凭证信息")));
+        return Err(ApiError::from(anyhow!("请填写所有必需的凭证信息（SESSDATA / bili_jct / DedeUserID）")));
     }
 
     // 创建新的凭证
@@ -17570,7 +17567,6 @@ pub async fn test_credential_refresh(
 
     if credential_fields.sessdata_len == 0
         || credential_fields.bili_jct_len == 0
-        || credential_fields.buvid3_len == 0
         || credential_fields.dedeuserid_len == 0
     {
         return Ok(ApiResponse::ok(CredentialRefreshTestResponse {
@@ -17579,7 +17575,7 @@ pub async fn test_credential_refresh(
             stage: "field_check".to_string(),
             error_type: Some("Configuration".to_string()),
             should_retry: false,
-            diagnosis: "请补齐 SESSDATA、bili_jct、buvid3 和 DedeUserID。".to_string(),
+            diagnosis: "请补齐 SESSDATA、bili_jct 和 DedeUserID。".to_string(),
             details: None,
             credential_fields,
         }));

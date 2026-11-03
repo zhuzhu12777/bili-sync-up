@@ -3107,7 +3107,7 @@
 								</ol>
 								<div class="mt-2 text-xs text-amber-600 dark:text-amber-400">
 									💡
-									提示：SESSDATA、bili_jct、buvid3、DedeUserID是必填项，ac_time_value、buvid4、DedeUserID__ckMd5可选
+									提示：SESSDATA、bili_jct、DedeUserID 是必填项；ac_time_value、buvid4、DedeUserID__ckMd5 可选；buvid3 建议留空（留空时取流请求不携带该 cookie，可显著降低风控概率）
 								</div>
 							</div>
 						</div>
@@ -3134,8 +3134,12 @@
 							</div>
 
 							<div class="space-y-2">
-								<Label for="buvid3">buvid3 *</Label>
-								<Input id="buvid3" bind:value={buvid3} placeholder="请输入buvid3" />
+								<Label for="buvid3">buvid3</Label>
+								<Input
+									id="buvid3"
+									bind:value={buvid3}
+									placeholder="可留空（留空可显著降低取流风控概率）"
+								/>
 							</div>
 
 							<div class="space-y-2">
@@ -3173,7 +3177,7 @@
 							<div class="text-sm text-green-800 dark:text-green-200">
 								<div class="mb-1 font-medium">✅ 凭证状态检查：</div>
 								<div class="text-xs">
-									{#if sessdata && biliJct && buvid3 && dedeUserId}
+									{#if sessdata && biliJct && dedeUserId}
 										<span class="text-green-600 dark:text-green-400">✓ 必填凭证已填写完整</span>
 									{:else}
 										<span class="text-orange-600 dark:text-orange-400">⚠ 请填写所有必填凭证项</span

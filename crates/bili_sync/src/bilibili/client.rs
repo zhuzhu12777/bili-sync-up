@@ -138,10 +138,16 @@ impl Client {
             let mut cookie_parts = vec![
                 format!("SESSDATA={}", credential.sessdata),
                 format!("bili_jct={}", credential.bili_jct),
-                format!("buvid3={}", credential.buvid3),
                 format!("DedeUserID={}", credential.dedeuserid),
                 format!("ac_time_value={}", credential.ac_time_value),
             ];
+
+            // buvid3 会显著提高 playurl 触发 gaia 风控的概率（实测接近 100%），
+            // 因此取流请求一律不携带该 cookie；搜索、番剧、漫画等接口保持原行为。
+            let is_playurl_request = url.contains("/playurl");
+            if !is_playurl_request && !credential.buvid3.trim().is_empty() {
+                cookie_parts.push(format!("buvid3={}", credential.buvid3));
+            }
 
             if let Some(buvid4) = &credential.buvid4 {
                 cookie_parts.push(format!("buvid4={}", buvid4));

@@ -107,6 +107,15 @@ impl<'a> RiskControl<'a> {
             anyhow::bail!("该风控无法通过captcha解除，geetest字段为null");
         }
 
+        // B 站已把 v_voucher 验证切换为极验 v4：gt 字段里装的是 v4 的 captchaId，
+        // 而 /captcha 页面与 v1/validate 至今仍是极验 v3 实现，继续走下去只会白等超时。
+        if captcha_info.captcha_type != "geetest" {
+            anyhow::bail!(
+                "B 站当前下发的是 {} 验证码，本版本仅支持极验 v3，无法完成该风控验证。建议升级到支持 geetest4 的版本，或降低 playurl 风控触发概率。",
+                captcha_info.captcha_type
+            );
+        }
+
         tracing::info!(
             "成功获取验证码信息，类型: {}, token: {}",
             captcha_info.captcha_type,
